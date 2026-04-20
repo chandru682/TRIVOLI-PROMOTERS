@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivoli Promoters | Building Dreams, Creating Landmarks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --emerald: #064e3b;
+            --gold: #d4af37;
+            --soft-white: #f9fafb;
+            --dark: #111827;
+            --gray: #4b5563;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: var(--dark); line-height: 1.6; background: var(--soft-white); overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+        /* Navigation */
+        header {
+            background: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--emerald); font-size: 1.2rem; }
+        .logo img { height: 45px; }
+        nav ul { display: flex; gap: 2rem; }
+        nav ul li a { font-weight: 500; font-size: 0.9rem; cursor: pointer; }
+        nav ul li a:hover { color: var(--gold); }
+        .cta-nav { background: var(--emerald); color: white; padding: 0.6rem 1.2rem; border-radius: 4px; font-size: 0.9rem; }
+        .cta-nav:hover { background: var(--gold); }
+
+        /* Page Management Logic */
+        .page { display: none; animation: fadeIn 0.5s ease forwards; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Hero Section */
+        .hero { 
+            height: 80vh; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+            padding: 0 20px;
+        }
+        .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin-bottom: 2rem; opacity: 0.9; }
+        .hero-btns { display: flex; gap: 1rem; justify-content: center; }
+        .btn { padding: 1rem 2rem; border-radius: 4px; font-weight: 600; cursor: pointer; border: none; }
+        .btn-gold { background: var(--gold); color: white; }
+        .btn-outline { border: 2px solid white; color: white; background: transparent; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+        /* Quick Highlights */
+        .highlights { background: var(--emerald); color: white; padding: 3rem 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; }
+        .highlight-item i { font-size: 2rem; color: var(--gold); margin-bottom: 1rem; }
+
+        /* Section Styling */
+        section { padding: 5rem 10%; }
+        .section-title { text-align: center; margin-bottom: 3rem; }
+        .section-title h2 { font-size: 2.5rem; color: var(--emerald); margin-bottom: 0.5rem; }
+        .section-title div { width: 80px; height: 4px; background: var(--gold); margin: 0 auto; }
+
+        /* Content Blocks */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2rem; }
+        .value-card { background: white; padding: 1.5rem; border-left: 4px solid var(--gold); shadow: 0 4px 6px rgba(0,0,0,0.05); }
+
+        /* Projects & Services Cards */
+        .card-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: var(--transition); }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-body { padding: 1.5rem; }
+        .card-body h3 { margin-bottom: 0.5rem; color: var(--emerald); }
+
+        /* Contact Form */
+        .contact-container { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
+        .contact-info div { margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: center; }
+        .contact-info i { color: var(--gold); font-size: 1.2rem; }
+        form { display: grid; gap: 1rem; }
+        input, select, textarea { padding: 1rem; border: 1px solid #ddd; border-radius: 4px; width: 100%; font-family: inherit; }
+        
+        /* Footer */
+        footer { background: #0a0a0a; color: white; padding: 4rem 10% 2rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; border-bottom: 1px solid #222; padding-bottom: 3rem; }
+        .footer-links li { margin-bottom: 0.8rem; opacity: 0.7; }
+        .footer-links li:hover { opacity: 1; color: var(--gold); }
+        .copyright { text-align: center; padding-top: 2rem; font-size: 0.8rem; opacity: 0.5; }
+
+        @media (max-width: 768px) {
+            .grid-2, .contact-container { grid-template-columns: 1fr; }
+            nav ul { display: none; }
+            header { padding: 1rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="trivoli logo no text.svg" alt="Trivoli Shield">
+            <span>TRIVOLI PROMOTERS</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('about')">About</a></li>
+                <li><a onclick="showPage('projects')">Projects</a></li>
+                <li><a onclick="showPage('services')">Services</a></li>
+                <li><a onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </nav>
+        <a onclick="showPage('contact')" class="cta-nav">Book a Site Visit </a>
+    </header>
+
+    <main id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Your Trusted Partner in Real Estate </h1>
+                <p>Discover premium properties tailored for your lifestyle and investment goals. </p>
+                <div class="hero-btns">
+                    <button class="btn btn-gold" onclick="showPage('projects')">Explore Projects </button>
+                    <button class="btn btn-outline" onclick="showPage('contact')">Book a Site Visit </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="highlights">
+            <div class="highlight-item"><i class="fas fa-map-marked-alt"></i><p>Prime Locations </p></div>
+            <div class="highlight-item"><i class="fas fa-file-contract"></i><p>Transparent Deals </p></div>
+            <div class="highlight-item"><i class="fas fa-truck-loading"></i><p>On-Time Delivery </p></div>
+            <div class="highlight-item"><i class="fas fa-users"></i><p>Customer-Centric </p></div>
+        </div>
+
+        <section>
+            <div class="grid-2">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Building" style="width:100%; border-radius: 8px;">
+                </div>
+                <div>
+                    <h2>Building Dreams, Creating Landmarks </h2>
+                    <p style="margin: 1.5rem 0;">Trivoli Promoters is a leading real estate company committed to delivering modern living spaces with unmatched quality and trust.  We specialize in residential, commercial, and investment opportunities that redefine urban living.</p>
+                    <button class="btn btn-gold" onclick="showPage('about')">Read Our Story</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="about" class="page">
+        <section>
+            <div class="section-title">
+                <h2>Who We Are</h2>
+                <div></div>
+            </div>
+            <div class="grid-2">
+                <div>
+                    <p> At Trivoli Promoters, we believe that real estate is more than just constructing buildings—it’s about shaping communities and building long-lasting trust. As one of the most reputed names in Trivoli City, we blend innovation, integrity, and excellence in every project.</p>
+                    <div class="values-grid">
+                        <div class="value-card"><h4>Quality</h4><p>High standards of construction and safety.</p></div>
+                        <div class="value-card"><h4>Transparency </h4><p>Clear documentation and customer-first policies.</p></div>
+                        <div class="value-card"><h4>Commitment </h4><p>Dedicated to on-time delivery.</p></div>
+                        <div class="value-card"><h4>Innovation </h4><p>Modern architecture and layouts.</p></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="background: var(--emerald); color: white; padding: 2.5rem; border-radius: 8px;">
+                        <h3 style="color: var(--gold); margin-bottom: 1rem;">Our Vision </h3>
+                        <p style="font-size: 0.9rem;"> To be the most respected real estate company in Trivoli City, recognized for quality, transparency, and customer satisfaction.</p>
+                        <hr style="margin: 1.5rem 0; opacity: 0.2;">
+                        <h3 style="color: var(--gold); margin-bottom: 1rem;">Our Mission</h3>
+                        <p style="font-size: 0.9rem;"> To provide modern, premium properties that blend affordability with luxury and empower families with well-designed spaces.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="projects" class="page">
+        <section>
+            <div class="section-title">
+                <h2>Our Developments </h2>
+                <div></div>
+            </div>
+            <h3 style="margin-bottom: 2rem; color: var(--emerald);">Ongoing Projects </h3>
+            <div class="card-container">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=500&q=60" alt="Project">
+                    <div class="card-body">
+                        <h3>Trivoli Heights </h3>
+                        <p>Luxury 3BHK Apartments in Prime City Center. Location Map Available. </p>
+                        <button class="btn btn-gold" style="margin-top: 1rem; width: 100%;" onclick="showPage('contact')">Enquire Now </button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=60" alt="Project">
+                    <div class="card-body">
+                        <h3>The Grand Plaza </h3>
+                        <p>Premium Commercial Spaces with modern amenities. </p>
+                        <button class="btn btn-gold" style="margin-top: 1rem; width: 100%;" onclick="showPage('contact')">Enquire Now </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="services" class="page">
+        <section>
+            <div class="section-title">
+                <h2>Our Expertise </h2>
+                <div></div>
+            </div>
+            <div class="card-container">
+                <div class="card-body" style="background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <i class="fas fa-building" style="font-size: 2rem; color: var(--gold); margin-bottom: 1rem;"></i>
+                    <h3>Property Development </h3>
+                    <p>Crafting high-quality residential and commercial landmarks with modern design. </p>
+                </div>
+                <div class="card-body" style="background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <i class="fas fa-chart-line" style="font-size: 2rem; color: var(--gold); margin-bottom: 1rem;"></i>
+                    <h3>Land Investments </h3>
+                    <p>Strategic property acquisition opportunities for long-term growth and security. </p>
+                </div>
+                <div class="card-body" style="background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <i class="fas fa-gavel" style="font-size: 2rem; color: var(--gold); margin-bottom: 1rem;"></i>
+                    <h3>Legal Support </h3>
+                    <p>Complete documentation and legal guidance for a hassle-free purchase experience.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="contact" class="page">
+        <section>
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+                <div></div>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p style="margin-bottom: 2rem;">Ready to start your journey? Connect with us today.</p>
+                    <div><i class="fas fa-map-marker-alt"></i> <p>Trivoli City, Main Business Hub </p></div>
+                    <div><i class="fas fa-phone"></i> <p>+91 </p></div>
+                    <div><i class="fab fa-whatsapp"></i> <p>Chat with us on WhatsApp</p></div>
+                </div>
+                <form onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                    <input type="text" placeholder="Your Name" required>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+                    <select>
+                        <option>Requirement: Residential</option>
+                        <option>Requirement: Commercial</option>
+                        <option>Requirement: Investment</option>
+                    </select>
+                    <textarea rows="5" placeholder="Your Message "></textarea>
+                    <button class="btn btn-gold">Book a Free Consultation </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3 style="color: var(--gold); margin-bottom: 1rem;">Trivoli Promoters</h3>
+                <p style="font-size: 0.9rem; opacity: 0.7;">Building dreams and creating landmarks through quality and transparency. </p>
+            </div>
+            <div>
+                <h4>Quick Links </h4>
+                <ul class="footer-links">
+                    <li><a onclick="showPage('home')">Home</a></li>
+                    <li><a onclick="showPage('about')">About Us</a></li>
+                    <li><a onclick="showPage('projects')">Ongoing Projects</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Newsletter </div></h4>
+                <p style="font-size: 0.8rem; margin-bottom: 1rem;">Subscribe for property trends and updates. </p>
+                <div style="display: flex;">
+                    <input type="email" placeholder="Email" style="padding: 0.5rem; border-radius: 4px 0 0 4px;">
+                    <button style="background: var(--gold); border: none; padding: 0.5rem; color: white; border-radius: 0 4px 4px 0;">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Trivoli Promoters. All Rights Reserved.</p>
+            <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 1rem; font-size: 1.2rem;">
+                <i class="fab fa-facebook"></i><i class="fab fa-instagram"></i><i class="fab fa-linkedin"></i> 
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show requested page
+            const activePage = document.getElementById(pageId);
+            activePage.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
